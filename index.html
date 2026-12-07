@@ -207,11 +207,27 @@ button.btn{font:inherit;font-weight:500;cursor:pointer}
 .fstatus.ok,.fstatus.err{padding:.6rem .9rem;border-radius:.5rem}
 .fstatus.ok{background:#dcfce7;color:#14532d}
 .fstatus.err{background:#fee2e2;color:#7f1d1d}
+.listen{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:.6rem}
+.lc{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap;justify-content:flex-end;background:var(--surface);border:1px solid var(--line);border-radius:.75rem;padding:.4rem;box-shadow:0 12px 30px -14px rgba(20,27,52,.5);max-width:min(92vw,22rem)}
+.lc[hidden]{display:none}
+.lc button,.lc select{font:500 .85rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:.4rem;padding:.35rem .65rem;cursor:pointer}
+.lc button:hover,.lc select:hover{border-color:var(--accent)}
+.listen .btn{box-shadow:0 10px 24px -10px var(--accent)}
+.reading{outline:2px solid var(--accent);outline-offset:10px;border-radius:.75rem}
 </style>
 </head>
 <body>
 <div class="progress" id="bar" aria-hidden="true"></div>
 <div class="spot" id="spot" aria-hidden="true"></div>
+<div class="listen" id="listen" role="region" aria-label="Read this page aloud">
+  <div class="lc" id="lc" hidden>
+    <button type="button" id="lprev">Prev</button>
+    <button type="button" id="lpp">Pause</button>
+    <button type="button" id="lnext">Next</button>
+    <select id="lrate" aria-label="Reading speed"><option value="0.9">0.9x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option></select>
+  </div>
+  <button class="btn primary" id="lbtn" type="button" title="Read this page aloud"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z"/></svg><span id="llabel">Listen</span></button>
+</div>
 <header class="top"><div class="wrap">
   <a class="brand" href="#top">Karthikeyan</a>
   <nav class="menu" aria-label="Main"><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a class="btn primary" href="https://www.linkedin.com/in/karthikeyans12"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a><button class="theme" id="theme" type="button" aria-label="Switch between light and dark mode">◐</button></nav>
@@ -533,7 +549,7 @@ button.btn{font:inherit;font-weight:500;cursor:pointer}
   /* 3D tech sphere */
   var box=document.getElementById('sphere');
   if(box){
-    var words=['Python','Scikit-Learn','LightGBM','Pandas','Matplotlib','Seaborn','Gemini API','Gradio','Flask','OOP','Git','GitHub','Jupyter','EDA','Feature engineering','Prompt engineering','Render','Model evaluation','Data preprocessing'];
+    var words=['Python','Scikit-Learn','LightGBM','Pandas','Matplotlib','Seaborn','Gemini API','Gradio','Flask','Rabiya','OOP','Git','GitHub','Jupyter','EDA','Feature engineering','Prompt engineering','Render','Model evaluation','Data preprocessing'];
     var N=words.length,spans=[],pts=[],R=0,ax=0,ay=0,tx=.0025,ty=.004,raf=0;
     words.forEach(function(w,i){
       var sp=document.createElement('span');sp.textContent=w;box.appendChild(sp);spans.push(sp);
@@ -631,6 +647,107 @@ button.btn{font:inherit;font-weight:500;cursor:pointer}
       .catch(function(){st.className='fstatus err';st.textContent='Could not send the message. Please email skarthik1260@gmail.com instead.'})
       .then(function(){btn.disabled=false});
   });
+})();
+</script>
+<script>
+(function(){
+  var root=document.getElementById('listen');if(!root)return;
+  if(!('speechSynthesis' in window)||!window.SpeechSynthesisUtterance){root.style.display='none';return}
+  var ss=window.speechSynthesis,btn=document.getElementById('lbtn'),label=document.getElementById('llabel'),
+      lc=document.getElementById('lc'),pp=document.getElementById('lpp'),prev=document.getElementById('lprev'),
+      next=document.getElementById('lnext'),rate=document.getElementById('lrate'),
+      reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var secs=['.hero','#about','#experience','#projects','#education','#skills','#how','#contact']
+    .map(function(q){return document.querySelector(q)}).filter(Boolean);
+  var SKIP='.rotator,.btns,.ticker,.sphere-wrap,.shot,.stats,form,.hint,[aria-hidden="true"]';
+  var queue=[],starts=[],i=0,state='idle',gen=0,curK=-1;
+  try{ss.getVoices()}catch(e){}
+
+  function collect(sec){
+    var out=[];
+    sec.querySelectorAll('h1,h2,h3,p,li,dt,dd,ul.tags').forEach(function(n){
+      var t;
+      if(n.matches('ul.tags')){
+        if(n.closest(SKIP))return;
+        t=Array.prototype.map.call(n.children,function(x){return x.textContent.trim()}).join(', ');
+      }else{
+        if(n.closest(SKIP+',.tags'))return;
+        if(n.matches('dd')&&n.querySelector('ul'))return;
+        t=n.getAttribute('data-t')||n.textContent;
+      }
+      t=t.replace(/\s+/g,' ').trim();if(!t)return;
+      if(!/[.!?:]$/.test(t))t+='.';
+      out.push(t);
+    });
+    return out;
+  }
+  function chunk(t){
+    var parts=t.match(/[^.!?]+[.!?:]*\s*/g)||[t],out=[],cur='';
+    parts.forEach(function(p){if((cur+p).length>200&&cur){out.push(cur.trim());cur=p}else cur+=p});
+    if(cur.trim())out.push(cur.trim());
+    return out;
+  }
+  function build(){
+    queue=[];starts=[];
+    secs.forEach(function(sec,k){
+      starts.push(queue.length);
+      collect(sec).forEach(function(t){chunk(t).forEach(function(c){queue.push({t:c,k:k})})});
+    });
+  }
+  function voice(){
+    var v=ss.getVoices();
+    return v.find(function(x){return/^en[-_]IN$/i.test(x.lang)})||v.find(function(x){return/^en/i.test(x.lang)})||null;
+  }
+  function mark(k){
+    if(k===curK)return;
+    secs.forEach(function(s){s.classList.remove('reading')});
+    curK=k;var s=secs[k];if(!s)return;
+    s.classList.add('reading');
+    s.scrollIntoView({behavior:reduce?'auto':'smooth',block:k===0?'center':'start'});
+  }
+  function finish(){
+    state='idle';curK=-1;
+    secs.forEach(function(s){s.classList.remove('reading')});
+    lc.hidden=true;label.textContent='Listen';pp.textContent='Pause';
+  }
+  function say(){
+    if(i>=queue.length){finish();return}
+    var item=queue[i],my=++gen;mark(item.k);
+    var u=new SpeechSynthesisUtterance(item.t);
+    u.rate=+rate.value;
+    var v=voice();if(v){u.voice=v;u.lang=v.lang}else{u.lang='en-IN'}
+    u.onend=function(){if(my===gen&&state==='playing'){i++;say()}};
+    u.onerror=function(e){
+      if(my!==gen)return;
+      if(e.error==='interrupted'||e.error==='canceled')return;
+      if(state==='playing'){i++;say()}
+    };
+    ss.speak(u);
+  }
+  function jump(idx){
+    gen++;ss.cancel();i=Math.max(0,idx);state='playing';pp.textContent='Pause';
+    setTimeout(say,80);
+  }
+  function stopAll(){gen++;ss.cancel();finish()}
+
+  btn.addEventListener('click',function(){
+    if(state==='idle'){build();lc.hidden=false;label.textContent='Stop';jump(0)}
+    else stopAll();
+  });
+  pp.addEventListener('click',function(){
+    if(state==='playing'){ss.pause();state='paused';pp.textContent='Resume'}
+    else if(state==='paused'){ss.resume();state='playing';pp.textContent='Pause'}
+  });
+  next.addEventListener('click',function(){
+    if(state==='idle')return;
+    var k=curK+1;if(k<secs.length)jump(starts[k]);else stopAll();
+  });
+  prev.addEventListener('click',function(){
+    if(state==='idle')return;
+    var k=(i-starts[curK]>2)?curK:curK-1;jump(starts[Math.max(0,k)]);
+  });
+  rate.addEventListener('change',function(){if(state==='playing')jump(i)});
+  addEventListener('beforeunload',function(){ss.cancel()});
 })();
 </script>
 </body>
