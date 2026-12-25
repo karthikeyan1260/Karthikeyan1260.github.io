@@ -504,6 +504,14 @@ h2 em{font-style:italic;font-weight:600;color:var(--accent);-webkit-text-fill-co
   section{padding:3rem 0}
   .statement{padding:2.5rem 0 .5rem}
 }
+
+/* Live GitHub list */
+.gh{margin-top:3.5rem}
+.gh-h{font:600 1.9rem var(--display);margin:0 0 .4rem;color:var(--ink)}
+.gh .card h3{font-size:1.35rem}
+.gh .card p{margin:0 0 .9rem;color:var(--muted);font-size:.97rem}
+.gh-all{margin:1.75rem 0 0}
+@media (min-width:1000px){.featured{grid-template-columns:repeat(2,1fr)}.featured .card:not(:first-child) dl{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -541,7 +549,7 @@ h2 em{font-style:italic;font-weight:600;color:var(--accent);-webkit-text-fill-co
       <div><dt>Location</dt><dd>Chennai, India</dd></div>
       <div><dt>Focus</dt><dd>Python, ML, Gen AI</dd></div>
       <div><dt>Open to</dt><dd>Gen AI and ML roles</dd></div>
-      <div><dt>GitHub</dt><dd><span data-count="26">26</span> repositories</dd></div>
+      <div><dt>GitHub</dt><dd><span data-count="32">32</span> repositories</dd></div>
     </dl>
   </div>
 
@@ -549,8 +557,8 @@ h2 em{font-style:italic;font-weight:600;color:var(--accent);-webkit-text-fill-co
   <div class="ticker rev" aria-label="Technologies I am learning"><div><span>LangChain</span><span>RAG</span><span>FAISS</span><span>LangGraph</span><span>AutoGen</span><span>CrewAI</span><span>FastAPI</span><span>Streamlit</span><span>NumPy</span><span>NLP</span><span>Transformers</span><span>LangChain</span><span>RAG</span><span>FAISS</span><span>LangGraph</span><span>AutoGen</span><span>CrewAI</span><span>FastAPI</span><span>Streamlit</span><span>NumPy</span><span>NLP</span><span>Transformers</span></div></div>
 
   <div class="stats" aria-label="Highlights">
-    <div class="stat"><b data-to="8">8</b><span>Projects on this page</span></div>
-    <div class="stat"><b data-to="26">26</b><span>GitHub repositories</span></div>
+    <div class="stat"><b data-to="10">10</b><span>Projects on this page</span></div>
+    <div class="stat"><b data-to="32">32</b><span>GitHub repositories</span></div>
     <div class="stat"><b data-to="1">1</b><span>Live AI app</span></div>
     <div class="stat"><b data-to="278" data-suffix="K">278K</b><span>Car listings cleaned</span></div>
   </div>
@@ -568,7 +576,7 @@ h2 em{font-style:italic;font-weight:600;color:var(--accent);-webkit-text-fill-co
   <section id="projects">
     <div class="eyebrow" aria-hidden="true"><span>02</span>Projects</div>
     <h2>Featured <em>projects</em></h2>
-    <p class="sub">Four projects that show how I work. The first one is live. The full code for each is on GitHub.</p>
+    <p class="sub">Five projects that show how I work. The first one is live. The full code for each is on GitHub.</p>
     <div class="featured">
       <article class="card">
         <h3>Smart Expense Tracker with AI</h3>
@@ -588,6 +596,18 @@ h2 em{font-style:italic;font-weight:600;color:var(--accent);-webkit-text-fill-co
         </dl>
         <div class="btns"><a class="btn primary" href="https://smart-expense-tracker-igfu.onrender.com">Live demo</a><a class="btn" href="https://github.com/karthikeyan1260/Smart-Expense-Tracker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a></div>
         <p style="margin:.9rem 0 0;color:var(--muted);font-size:.9rem">Hosted on a free plan, so the first load can take up to a minute to wake up.</p>
+      </article>
+
+      <article class="card">
+        <h3>Amazon Electronics Recommendation System</h3>
+        <dl>
+          <dt>Problem</dt><dd>With hundreds of thousands of products, shoppers need suggestions based on what people like them rated highly.</dd>
+          <dt>What I built</dt><dd>A collaborative filtering recommender with a Gradio app: data reports, model comparison and product recommendations for a user.</dd>
+          <dt>Data</dt><dd>7,824,482 Amazon Electronics ratings (4.2M users, 476K products), filtered to 42,941 ratings from active users and frequently rated products.</dd>
+          <dt>Results</dt><dd>SVD++ had the lowest error (RMSE 0.870, MAE 0.643). SVD reached about 0.87 precision@5 and 0.83 recall@5.</dd>
+          <dt>Built with</dt><dd><ul class="tags"><li>Python</li><li>Pandas</li><li>Surprise</li><li>SVD and KNN</li><li>Gradio</li></ul></dd>
+        </dl>
+        <a class="btn sm" href="https://github.com/karthikeyan1260/Amazon-Electronics-Product-Recommendation-System" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>View on GitHub</a>
       </article>
 
       <article class="card">
@@ -631,6 +651,13 @@ h2 em{font-style:italic;font-weight:600;color:var(--accent);-webkit-text-fill-co
       <article class="card"><h3>Text Analyzer and Word Search Engine</h3><p>Inverted index, keyword search, any-word and all-word matching, and word frequency analysis.</p><a class="btn sm" href="https://github.com/karthikeyan1260/Text-Analyzer-System" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>View on GitHub</a></article>
       <article class="card"><h3>Bank Account Management System</h3><p>Account holder validation using classes, objects, constructors and conditional checks.</p><a class="btn sm" href="https://github.com/karthikeyan1260/Bank-Account-Management-System" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>View on GitHub</a></article>
       <article class="card"><h3>Rumor Mill Game</h3><p>A turn-based message-transformation game with human and simulated players, three difficulty levels, accuracy-based scoring, game history and a JSON-powered leaderboard. Built with OOP and Gradio.</p><a class="btn sm" href="https://github.com/karthikeyan1260/Rumor-Mill-Game" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>View on GitHub</a></article>
+      <article class="card"><h3>ShopEasy: E-Commerce Database</h3><p>A MySQL-based e-commerce database system with relational design, order processing, inventory management, stored procedures, triggers, transactions and security, plus SQL queries for sales, revenue, customer and product reports.</p><ul class="tags"><li>MySQL</li><li>SQL</li><li>Python</li></ul><a class="btn sm" href="https://github.com/karthikeyan1260/-ShopEasy-E-Commerce-Database-Management-System-MySQL-Python" target="_blank" rel="noopener" style="margin-top:1rem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>View on GitHub</a></article>
+    </div>
+    <div class="gh" id="gh" hidden>
+      <h3 class="gh-h">Latest on GitHub</h3>
+      <p class="sub">Pulled live from my GitHub profile, newest first.</p>
+      <div class="more" id="ghlist"></div>
+      <p class="gh-all"><a class="btn sm" href="https://github.com/karthikeyan1260?tab=repositories" target="_blank" rel="noopener">View all repositories</a></p>
     </div>
   </section>
 
@@ -686,7 +713,7 @@ h2 em{font-style:italic;font-weight:600;color:var(--accent);-webkit-text-fill-co
       <div><h3>Programming</h3><ul class="tags"><li>Python</li><li>OOP</li><li>Flask</li><li>Gradio</li><li>Jupyter</li><li>Git and GitHub</li><li>Deployment on Render</li></ul></div>
       <div><h3>Web development</h3><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Django</li></ul></div>
       <div><h3>Databases</h3><ul class="tags"><li>SQL</li><li>SQLite</li><li>MySQL</li></ul></div>
-      <div><h3>Machine learning</h3><ul class="tags"><li>Scikit-Learn</li><li>LightGBM</li><li>Pandas</li><li>Matplotlib</li><li>Seaborn</li><li>Feature engineering</li><li>EDA</li><li>Data preprocessing</li><li>Model evaluation</li></ul></div>
+      <div><h3>Machine learning</h3><ul class="tags"><li>Scikit-Learn</li><li>LightGBM</li><li>Pandas</li><li>Matplotlib</li><li>Seaborn</li><li>Feature engineering</li><li>Recommendation systems</li><li>EDA</li><li>Data preprocessing</li><li>Model evaluation</li></ul></div>
       <div><h3>Generative AI</h3><ul class="tags"><li>Gemini API</li><li>Prompt engineering</li><li>LLM output validation</li></ul></div>
       <div class="learn"><h3>Learning: GenAI systems</h3><ul class="tags"><li>LangChain</li><li>RAG pipelines</li><li>Vector databases (FAISS)</li><li>Embeddings</li><li>LLM evaluation and guardrails</li></ul></div>
       <div class="learn"><h3>Learning: AI agents</h3><ul class="tags"><li>ReAct agents</li><li>LangGraph</li><li>AutoGen</li><li>CrewAI</li><li>FastAPI</li><li>Streamlit</li></ul></div>
@@ -1196,6 +1223,56 @@ h2 em{font-style:italic;font-weight:600;color:var(--accent);-webkit-text-fill-co
   if(!window.IntersectionObserver||matchMedia('(prefers-reduced-motion: reduce)').matches){sig.classList.remove('pre');return}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){sig.classList.remove('pre');io.disconnect()}})},{threshold:.6});
   io.observe(sig);
+})();
+</script>
+<script>
+/* Live GitHub repository count (falls back to the number written in the page) */
+(function(){
+  if(!window.fetch)return;
+  fetch('https://api.github.com/users/karthikeyan1260',{headers:{Accept:'application/vnd.github+json'}})
+    .then(function(r){return r.ok?r.json():null})
+    .then(function(j){
+      if(!j||typeof j.public_repos!=='number')return;
+      var v=j.public_repos;
+      var hero=document.querySelector('[data-count]');
+      if(hero){hero.setAttribute('data-count',v);setTimeout(function(){hero.textContent=v},1500)}
+      var stat=document.querySelector('.stat:nth-child(2) b[data-to]');
+      if(stat){stat.setAttribute('data-to',v);setTimeout(function(){if(stat.textContent!=='0')stat.textContent=v+(stat.getAttribute('data-suffix')||'')},1500)}
+    })
+    .catch(function(){});
+})();
+</script>
+<script>
+/* Auto-list the newest public repositories from GitHub (hidden if GitHub cannot be reached) */
+(function(){
+  if(!window.fetch)return;
+  var wrap=document.getElementById('gh'),list=document.getElementById('ghlist');if(!wrap||!list)return;
+  var skip={'karthikeyan1260.github.io':1,'karthikeyan1260':1,'car-resale-value-prediction':1,'candidate-resume-screening-system':1,
+    'amazon-sales-dataset-exploratory-data-analysis-eda-product-data-analysis-using-python':1,'cab-booking-and-fare-management-mini-project':1,
+    'text-analyzer-system':1,'bank-account-management-system':1,'rumor-mill-game':1,'amazon-electronics-product-recommendation-system':1,'-shopeasy-e-commerce-database-management-system-mysql-python':1,'smart-expense-tracker':1};
+  fetch('https://api.github.com/users/karthikeyan1260/repos?per_page=100&sort=pushed',{headers:{Accept:'application/vnd.github+json'}})
+    .then(function(r){return r.ok?r.json():null})
+    .then(function(repos){
+      if(!Array.isArray(repos))return;
+      var items=repos.filter(function(r){return !r.fork&&!skip[r.name.toLowerCase()]})
+        .sort(function(a,b){return new Date(b.pushed_at)-new Date(a.pushed_at)}).slice(0,12);
+      if(!items.length)return;
+      var icon=document.querySelector('.btn.sm svg');
+      items.forEach(function(r){
+        var c=document.createElement('article');c.className='card';
+        var h=document.createElement('h3');h.textContent=r.name.replace(/[-_]+/g,' ');c.appendChild(h);
+        var p=document.createElement('p');p.textContent=r.description||'Repository on GitHub.';c.appendChild(p);
+        var ul=document.createElement('ul');ul.className='tags';
+        if(r.language){var l=document.createElement('li');l.textContent=r.language;ul.appendChild(l)}
+        var d=document.createElement('li');d.textContent='Updated '+new Date(r.pushed_at).toLocaleDateString('en-IN',{month:'short',year:'numeric'});ul.appendChild(d);
+        c.appendChild(ul);
+        var a=document.createElement('a');a.className='btn sm';a.href=r.html_url;a.target='_blank';a.rel='noopener';a.style.marginTop='1rem';
+        if(icon)a.appendChild(icon.cloneNode(true));a.appendChild(document.createTextNode('View on GitHub'));
+        c.appendChild(a);list.appendChild(c);
+      });
+      wrap.hidden=false;
+    })
+    .catch(function(){});
 })();
 </script>
 </body>
